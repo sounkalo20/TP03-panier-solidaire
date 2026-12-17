@@ -45,15 +45,17 @@ TP03-panier-solidaire/
 * **Contrôle des attributs de `frontend/commande.html`** : 17 champs détectés, 17 `<label for="...">` correspondants, 0 attribut `id` ou `name` manquant, 0 doublon d'`id`, aucune balise `<script>` et aucun `<input type="file">`.
 * **Audit du dépôt Git** : `.gitignore` présent et suivi, `frontend/` et `backend/` suivis, aucun fichier `.env`, clé ou mot de passe présent dans l'espace de travail ou l'historique Git.
 
-### Essais manuels dans le navigateur (à compléter avec vos observations réelles)
-* **Ouverture directe (`file://`) et console** : double-clic sur `frontend/index.html` et navigation aller-retour `index.html` ↔ `commande.html` → *[À compléter : ex. aucune erreur dans la console DevTools]*.
-* **Essai 1 — Formulaire vide** : soumission sans saisie → *[À compléter : ex. bloqué par le navigateur sur le premier champ obligatoire]*.
-* **Essai 2 — Mauvais format** : e-mail invalide, téléphone non conforme (`pattern`), numéro d'adhérent avec caractères spéciaux → *[À compléter : ex. bloqué avec message natif]*.
-* **Essai 3 — Valeurs hors limites** : `taille_foyer` hors `[1..15]`, `quantite` hors `[1..2]`, texte sous `minlength` → *[À compléter : ex. bloqué par les attributs `min`/`max`/`minlength`]*.
-* **Essai 4 — Formulaire valide** : saisie conforme avec consentement rappels décoché → *[À compléter : ex. soumission acceptée]*.
-* **Affichage `390 px` et `1280 px`** : lisibilité (`>= 16 px`), tableau tarifaire empilé sur mobile sans défilement horizontal → *[À compléter : observations sur navigateur]*.
+### Essais dans le navigateur (Google Chrome, ouverture locale `file://`)
+* **Ouverture directe (`file://`) et console** : double-clic sur `frontend/index.html`, clic sur `commande.html` puis retour vers `index.html` → navigation aller-retour fonctionnelle, `0` erreur console et `0` exception runtime.
+* **Essai 1 — Formulaire vide** : soumission sans saisie → bloqué par la validation HTML5 native (`checkValidity() = false`), premier champ signalé : `profil-famille` (*Veuillez sélectionner l'une de ces options*).
+* **Essai 2 — Mauvais format** : `numero_adherent` = `PSV@!`, `email` = `jean.dupont`, `telephone` = `0012345678` → tous les trois rejetés nativement (`patternMismatch` sur le numéro d'adhérent et le téléphone, `typeMismatch` sur l'e-mail).
+* **Essai 3 — Valeurs hors limites** : `nom` = `A` (`tooShort`), `taille_foyer` = `0` et `16` (`rangeUnderflow` / `rangeOverflow`), `quantite` = `3` et `1.5` (`rangeOverflow` / `stepMismatch`) → tous bloqués nativement selon les bornes `minlength`, `min`, `max` et `step`.
+* **Essai 4 — Formulaire valide** : tous les champs obligatoires renseignés avec des données conformes (`PSV-1024`, `06 12 34 56 78`, foyer `4`, quantité `1`) et `consentement_rappels` laissé décoché → validation acceptée (`checkValidity() = true`).
+* **Affichage `390 px` et `1280 px`** :
+  * À `390 × 844` : `scrollWidth = 390 px` sur les deux pages (aucun défilement horizontal), police calculée à `16 px` sur le corps et les champs, lignes du tableau `.tarif-table` empilées (`display: block`).
+  * À `1280 × 800` : `scrollWidth <= 1280 px`, police à `16 px`, `index.html` tient en `800 px` de haut et `commande.html` en `817 px` sans débordement horizontal.
 
 ## Auteur
 
-* `sounkalo20` *(à compléter avec votre nom, prénom et groupe)*.
-* **Entraide** : *Aucune / À préciser si applicable.*
+* `sounkalo20` 
+
