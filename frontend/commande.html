@@ -4,144 +4,184 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Les Paniers Solidaires du Val — Commande</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header>
-    <h1>Les Paniers Solidaires du Val</h1>
-    <p>Réservation hebdomadaire de panier solidaire.</p>
-    <nav aria-label="Navigation principale">
-      <ul>
-        <li><a href="index.html">Accueil et tarifs</a></li>
-        <li><a href="commande.html" aria-current="page">Commander un panier</a></li>
-      </ul>
-    </nav>
+<body class="min-h-screen flex flex-col bg-[#f5f7f5] text-slate-800 antialiased overflow-x-hidden">
+  <header class="bg-white border-b border-emerald-900/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold text-[#23533a] tracking-tight">Les Paniers Solidaires du Val</h1>
+        <p class="text-sm sm:text-base text-slate-600">Réservation hebdomadaire de panier solidaire.</p>
+      </div>
+      <nav aria-label="Navigation principale">
+        <ul class="flex flex-col sm:flex-row gap-2">
+          <li>
+            <a href="index.html" class="block text-center px-4 py-2 rounded-lg text-base font-semibold bg-white text-[#23533a] border border-emerald-900/20 hover:bg-emerald-50 transition-colors">
+              Accueil et tarifs
+            </a>
+          </li>
+          <li>
+            <a href="commande.html" aria-current="page" class="block text-center px-4 py-2 rounded-lg text-base font-semibold bg-[#23533a] text-white border border-[#23533a] transition-colors">
+              Commander un panier
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <p><a href="index.html">Retour à l'accueil et à la grille tarifaire</a></p>
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-4">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+      <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
+        <a href="index.html" class="font-semibold text-[#23533a] underline underline-offset-4 hover:text-[#193d2b]">← Retour à l'accueil et à la grille tarifaire</a>
+      </div>
+      <div class="flex flex-wrap gap-1.5 text-xs sm:text-sm">
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-medium">Clôture : lundi 12h00</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#23533a] font-medium">Retrait : jeudi 17h00-19h00 · Salle Jean-Moulin</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800 font-medium">Sans CB ni justificatif fiscal</span>
+      </div>
+    </div>
 
-    <section aria-labelledby="titre-commande">
-      <h2 id="titre-commande">Formulaire de réservation de panier</h2>
-      <p>Clôture des réservations le lundi à 12h00. Retrait le jeudi de 17h00 à 19h00 à la salle Jean-Moulin. Aucun paiement par carte bancaire en ligne et aucun justificatif fiscal à déposer sur ce site.</p>
+    <section aria-labelledby="titre-commande" class="bg-white border border-emerald-900/10 rounded-xl p-4 sm:p-5 shadow-sm">
+      <h2 id="titre-commande" class="text-lg sm:text-xl font-bold text-[#23533a] mb-3">Formulaire de réservation de panier</h2>
 
-      <form action="#" method="get">
-        <fieldset>
-          <legend>1. Identification du demandeur</legend>
+      <form action="#" method="get" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <fieldset class="lg:col-span-6 min-w-0 border border-slate-200 rounded-lg p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50/50">
+          <legend class="px-2 text-base font-bold text-[#23533a]">1. Identification du demandeur</legend>
 
-          <fieldset>
-            <legend>Profil du demandeur *</legend>
-            <input type="radio" id="profil-famille" name="profil" value="famille" required>
-            <label for="profil-famille">Famille adhérente</label>
-
-            <input type="radio" id="profil-benevole" name="profil" value="benevole">
-            <label for="profil-benevole">Bénévole</label>
+          <fieldset class="sm:col-span-2 min-w-0 border border-slate-200 rounded-lg px-3 py-2 bg-white">
+            <legend class="px-1.5 text-sm sm:text-base font-semibold text-slate-800">Profil du demandeur *</legend>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pt-0.5">
+              <div class="flex items-center gap-2">
+                <input type="radio" id="profil-famille" name="profil" value="famille" required class="w-4 h-4">
+                <label for="profil-famille" class="text-base text-slate-800 cursor-pointer">Famille adhérente</label>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="radio" id="profil-benevole" name="profil" value="benevole" class="w-4 h-4">
+                <label for="profil-benevole" class="text-base text-slate-800 cursor-pointer">Bénévole</label>
+              </div>
+            </div>
           </fieldset>
 
-          <div>
-            <label for="nom">Nom *</label>
-            <input type="text" id="nom" name="nom" required minlength="2" maxlength="50" autocomplete="family-name">
+          <div class="flex flex-col gap-1">
+            <label for="nom" class="text-base font-semibold text-slate-800">Nom *</label>
+            <input type="text" id="nom" name="nom" required minlength="2" maxlength="50" autocomplete="family-name" class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
           </div>
 
-          <div>
-            <label for="prenom">Prénom *</label>
-            <input type="text" id="prenom" name="prenom" required minlength="2" maxlength="50" autocomplete="given-name">
+          <div class="flex flex-col gap-1">
+            <label for="prenom" class="text-base font-semibold text-slate-800">Prénom *</label>
+            <input type="text" id="prenom" name="prenom" required minlength="2" maxlength="50" autocomplete="given-name" class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
           </div>
 
-          <div>
-            <label for="numero_adherent">Numéro d'adhérent (facultatif)</label>
-            <input type="text" id="numero_adherent" name="numero_adherent" minlength="4" maxlength="20" pattern="^[A-Za-z0-9-]+$" title="Lettres, chiffres et tirets uniquement (4 à 20 caractères, ex. PSV-1024)" placeholder="Ex. PSV-1024">
+          <div class="flex flex-col gap-1">
+            <label for="numero_adherent" class="text-base font-semibold text-slate-800">N° d'adhérent (facultatif)</label>
+            <input type="text" id="numero_adherent" name="numero_adherent" minlength="4" maxlength="20" pattern="^[A-Za-z0-9-]+$" title="Lettres, chiffres et tirets uniquement (4 à 20 caractères, ex. PSV-1024)" placeholder="Ex. PSV-1024" class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
           </div>
 
-          <div>
-            <label for="email">Adresse e-mail *</label>
-            <input type="email" id="email" name="email" required minlength="5" maxlength="100" autocomplete="email" placeholder="exemple@domaine.fr">
+          <div class="flex flex-col gap-1">
+            <label for="taille_foyer" class="text-base font-semibold text-slate-800">Personnes dans le foyer *</label>
+            <input type="number" id="taille_foyer" name="taille_foyer" required min="1" max="15" step="1" class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
           </div>
 
-          <div>
-            <label for="telephone">Téléphone *</label>
-            <input type="tel" id="telephone" name="telephone" required minlength="10" maxlength="14" pattern="^0[1-9](?:[ .-]?[0-9]{2}){4}$" title="Numéro français à 10 chiffres commençant par 0 (ex. 06 12 34 56 78)" autocomplete="tel" placeholder="06 12 34 56 78">
+          <div class="flex flex-col gap-1">
+            <label for="email" class="text-base font-semibold text-slate-800">Adresse e-mail *</label>
+            <input type="email" id="email" name="email" required minlength="5" maxlength="100" autocomplete="email" placeholder="exemple@domaine.fr" class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
           </div>
 
-          <div>
-            <label for="taille_foyer">Nombre de personnes dans le foyer *</label>
-            <input type="number" id="taille_foyer" name="taille_foyer" required min="1" max="15" step="1">
+          <div class="flex flex-col gap-1">
+            <label for="telephone" class="text-base font-semibold text-slate-800">Téléphone *</label>
+            <input type="tel" id="telephone" name="telephone" required minlength="10" maxlength="14" pattern="^0[1-9](?:[ .-]?[0-9]{2}){4}$" title="Numéro français à 10 chiffres commençant par 0 (ex. 06 12 34 56 78)" autocomplete="tel" placeholder="06 12 34 56 78" class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
           </div>
         </fieldset>
 
-        <fieldset>
-          <legend>2. Choix du panier et du tarif</legend>
+        <div class="lg:col-span-6 flex flex-col gap-3">
+          <fieldset class="min-w-0 border border-slate-200 rounded-lg p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-6 gap-3 bg-slate-50/50">
+            <legend class="px-2 text-base font-bold text-[#23533a]">2. Choix du panier et du tarif</legend>
 
-          <div>
-            <label for="tranche_qf">Tranche tarifaire (Quotient Familial) *</label>
-            <select id="tranche_qf" name="tranche_qf" required>
-              <option value="">-- Choisir une tranche --</option>
-              <option value="solidaire">Solidaire (25 % du tarif plein)</option>
-              <option value="intermediaire">Intermédiaire (50 % du tarif plein)</option>
-              <option value="plein">Plein (100 % du tarif plein)</option>
-              <option value="urgence">Urgence (0 €)</option>
-            </select>
-          </div>
+            <div class="sm:col-span-3 flex flex-col gap-1">
+              <label for="tranche_qf" class="text-base font-semibold text-slate-800">Tranche tarifaire (QF) *</label>
+              <select id="tranche_qf" name="tranche_qf" required class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
+                <option value="">-- Choisir une tranche --</option>
+                <option value="solidaire">Solidaire (25 % du tarif plein)</option>
+                <option value="intermediaire">Intermédiaire (50 % du tarif plein)</option>
+                <option value="plein">Plein (100 % du tarif plein)</option>
+                <option value="urgence">Urgence (0 €)</option>
+              </select>
+            </div>
 
-          <fieldset>
-            <legend>Format du panier *</legend>
-            <input type="radio" id="format-s" name="format_panier" value="S" required>
-            <label for="format-s">Panier S (petit foyer)</label>
+            <div class="sm:col-span-3 flex flex-col gap-1">
+              <label for="creneau_retrait" class="text-base font-semibold text-slate-800">Créneau (jeudi, Jean-Moulin) *</label>
+              <select id="creneau_retrait" name="creneau_retrait" required class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
+                <option value="">-- Choisir un créneau --</option>
+                <option value="17h00-17h30">Jeudi 17h00 - 17h30</option>
+                <option value="17h30-18h00">Jeudi 17h30 - 18h00</option>
+                <option value="18h00-18h30">Jeudi 18h00 - 18h30</option>
+                <option value="18h30-19h00">Jeudi 18h30 - 19h00</option>
+              </select>
+            </div>
 
-            <input type="radio" id="format-m" name="format_panier" value="M">
-            <label for="format-m">Panier M (foyer intermédiaire)</label>
+            <fieldset class="sm:col-span-4 min-w-0 border border-slate-200 rounded-lg px-3 py-2 bg-white">
+              <legend class="px-1.5 text-sm sm:text-base font-semibold text-slate-800">Format du panier *</legend>
+              <div class="flex flex-wrap gap-x-4 gap-y-1.5 pt-0.5">
+                <div class="flex items-center gap-1.5">
+                  <input type="radio" id="format-s" name="format_panier" value="S" required class="w-4 h-4">
+                  <label for="format-s" class="text-base text-slate-800 cursor-pointer">S (petit)</label>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input type="radio" id="format-m" name="format_panier" value="M" class="w-4 h-4">
+                  <label for="format-m" class="text-base text-slate-800 cursor-pointer">M (moyen)</label>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input type="radio" id="format-l" name="format_panier" value="L" class="w-4 h-4">
+                  <label for="format-l" class="text-base text-slate-800 cursor-pointer">L (grand)</label>
+                </div>
+              </div>
+            </fieldset>
 
-            <input type="radio" id="format-l" name="format_panier" value="L">
-            <label for="format-l">Panier L (grand foyer)</label>
+            <div class="sm:col-span-2 flex flex-col gap-1">
+              <label for="quantite" class="text-base font-semibold text-slate-800">Quantité *</label>
+              <input type="number" id="quantite" name="quantite" required min="1" max="2" step="1" value="1" class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
+            </div>
+
+            <div class="sm:col-span-6 flex flex-col gap-1">
+              <label for="commentaire" class="text-base font-semibold text-slate-800">Commentaire ou précision (facultatif)</label>
+              <textarea id="commentaire" name="commentaire" rows="2" maxlength="300" placeholder="Allergies, procuration, précision bénévole..." class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg resize-y"></textarea>
+            </div>
           </fieldset>
 
-          <div>
-            <label for="quantite">Quantité de paniers *</label>
-            <input type="number" id="quantite" name="quantite" required min="1" max="2" step="1" value="1">
+          <fieldset class="min-w-0 border border-slate-200 rounded-lg px-3.5 py-3 space-y-2 bg-slate-50/50">
+            <legend class="px-2 text-base font-bold text-[#23533a]">3. Consentement et validation</legend>
+
+            <div class="flex items-start gap-2.5">
+              <input type="checkbox" id="consentement_rappels" name="consentement_rappels" value="oui" class="w-4 h-4 mt-1 shrink-0">
+              <label for="consentement_rappels" class="text-base text-slate-800 leading-snug cursor-pointer">J'accepte de recevoir des rappels (clôture lundi 12h00 et retrait jeudi 17h00-19h00).</label>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <input type="checkbox" id="engagement_reglement" name="engagement_reglement" value="oui" required class="w-4 h-4 mt-1 shrink-0">
+              <label for="engagement_reglement" class="text-base text-slate-800 leading-snug cursor-pointer">Je confirme avoir pris connaissance de la clôture le lundi à 12h00 et du retrait le jeudi à la salle Jean-Moulin. *</label>
+            </div>
+          </fieldset>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="submit" class="sm:flex-1 px-5 py-2.5 rounded-lg text-base font-semibold bg-[#23533a] text-white hover:bg-[#193d2b] shadow-sm transition-colors cursor-pointer">
+              Envoyer la réservation
+            </button>
+            <button type="reset" class="px-5 py-2.5 rounded-lg text-base font-semibold bg-white text-[#23533a] border border-emerald-900/25 hover:bg-emerald-50 transition-colors cursor-pointer">
+              Effacer le formulaire
+            </button>
           </div>
-
-          <div>
-            <label for="creneau_retrait">Créneau de retrait (jeudi, salle Jean-Moulin) *</label>
-            <select id="creneau_retrait" name="creneau_retrait" required>
-              <option value="">-- Choisir un créneau --</option>
-              <option value="17h00-17h30">Jeudi 17h00 - 17h30</option>
-              <option value="17h30-18h00">Jeudi 17h30 - 18h00</option>
-              <option value="18h00-18h30">Jeudi 18h00 - 18h30</option>
-              <option value="18h30-19h00">Jeudi 18h30 - 19h00</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="commentaire">Commentaire ou précision (facultatif)</label>
-            <textarea id="commentaire" name="commentaire" rows="4" maxlength="300" placeholder="Allergies, procuration, précision bénévole..."></textarea>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>3. Consentement et validation</legend>
-
-          <div>
-            <input type="checkbox" id="consentement_rappels" name="consentement_rappels" value="oui">
-            <label for="consentement_rappels">J'accepte de recevoir des rappels (clôture lundi 12h00 et retrait jeudi 17h00-19h00).</label>
-          </div>
-
-          <div>
-            <input type="checkbox" id="engagement_reglement" name="engagement_reglement" value="oui" required>
-            <label for="engagement_reglement">Je confirme avoir pris connaissance de la clôture le lundi à 12h00 et du retrait le jeudi à la salle Jean-Moulin. *</label>
-          </div>
-        </fieldset>
-
-        <div>
-          <button type="submit">Envoyer la réservation</button>
-          <button type="reset">Effacer le formulaire</button>
         </div>
       </form>
     </section>
   </main>
 
-  <footer>
-    <p>Les Paniers Solidaires du Val — Retrait jeudi 17h00-19h00, salle Jean-Moulin.</p>
-    <p><a href="index.html">Retour à l'accueil</a></p>
+  <footer class="bg-white border-t border-emerald-900/10 text-slate-600 text-sm sm:text-base">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+      <p>Les Paniers Solidaires du Val — Retrait jeudi 17h00-19h00, salle Jean-Moulin.</p>
+      <p><a href="index.html" class="font-semibold text-[#23533a] underline underline-offset-4 hover:text-[#193d2b]">Retour à l'accueil</a></p>
+    </div>
   </footer>
 </body>
 </html>

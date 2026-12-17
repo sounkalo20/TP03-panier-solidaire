@@ -4,84 +4,130 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Les Paniers Solidaires du Val — Accueil</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header>
-    <h1>Les Paniers Solidaires du Val</h1>
-    <p>Des paniers alimentaires locaux et accessibles selon votre Quotient Familial.</p>
-    <nav aria-label="Navigation principale">
-      <ul>
-        <li><a href="index.html" aria-current="page">Accueil et tarifs</a></li>
-        <li><a href="commande.html">Commander un panier</a></li>
-      </ul>
-    </nav>
+<body class="min-h-screen flex flex-col bg-[#f5f7f5] text-slate-800 antialiased overflow-x-hidden">
+  <header class="bg-white border-b border-emerald-900/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold text-[#23533a] tracking-tight">Les Paniers Solidaires du Val</h1>
+        <p class="text-sm sm:text-base text-slate-600">Des paniers alimentaires locaux et accessibles selon votre Quotient Familial.</p>
+      </div>
+      <nav aria-label="Navigation principale">
+        <ul class="flex flex-col sm:flex-row gap-2">
+          <li>
+            <a href="index.html" aria-current="page" class="block text-center px-4 py-2 rounded-lg text-base font-semibold bg-[#23533a] text-white border border-[#23533a] transition-colors">
+              Accueil et tarifs
+            </a>
+          </li>
+          <li>
+            <a href="commande.html" class="block text-center px-4 py-2 rounded-lg text-base font-semibold bg-white text-[#23533a] border border-emerald-900/20 hover:bg-emerald-50 transition-colors">
+              Commander un panier
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section aria-labelledby="titre-paniers">
-      <h2 id="titre-paniers">Nos formats de paniers</h2>
-      <p>Trois formats sont proposés chaque semaine pour s'adapter à la taille de votre foyer :</p>
-      <ul>
-        <li><strong>Panier S</strong> : format individuel ou petit foyer.</li>
-        <li><strong>Panier M</strong> : format foyer intermédiaire.</li>
-        <li><strong>Panier L</strong> : format grand foyer ou famille nombreuse.</li>
-      </ul>
-    </section>
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-4 lg:py-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+    <div class="lg:col-span-7 flex flex-col gap-4">
+      <section aria-labelledby="titre-paniers" class="bg-white border border-emerald-900/10 rounded-xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <h2 id="titre-paniers" class="text-lg sm:text-xl font-bold text-[#23533a]">Nos formats de paniers</h2>
+          <p class="text-sm sm:text-base text-slate-600">Trois formats hebdomadaires selon la taille de votre foyer</p>
+        </div>
+        <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <li class="rounded-lg border border-emerald-900/15 bg-emerald-50/50 p-3 transition-colors hover:bg-emerald-50">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#23533a] text-white mb-1.5">Format S</span>
+            <p class="text-base font-semibold text-slate-900">Panier S</p>
+            <p class="text-sm sm:text-base text-slate-600">Format individuel ou petit foyer.</p>
+          </li>
+          <li class="rounded-lg border border-emerald-900/15 bg-emerald-50/50 p-3 transition-colors hover:bg-emerald-50">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#23533a] text-white mb-1.5">Format M</span>
+            <p class="text-base font-semibold text-slate-900">Panier M</p>
+            <p class="text-sm sm:text-base text-slate-600">Format foyer intermédiaire.</p>
+          </li>
+          <li class="rounded-lg border border-emerald-900/15 bg-emerald-50/50 p-3 transition-colors hover:bg-emerald-50">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#23533a] text-white mb-1.5">Format L</span>
+            <p class="text-base font-semibold text-slate-900">Panier L</p>
+            <p class="text-sm sm:text-base text-slate-600">Format grand foyer ou famille nombreuse.</p>
+          </li>
+        </ul>
+      </section>
 
-    <section aria-labelledby="titre-tarifs">
-      <h2 id="titre-tarifs">Grille tarifaire selon le Quotient Familial (QF)</h2>
-      <p>Le tarif appliqué dépend de votre tranche de Quotient Familial :</p>
-      <table>
-        <caption>Tranches tarifaires hebdomadaires (v1)</caption>
-        <thead>
-          <tr>
-            <th scope="col">Tranche</th>
-            <th scope="col">Participation demandée</th>
-            <th scope="col">Précision</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Solidaire</th>
-            <td>25 % du tarif plein</td>
-            <td>Tarif réduit sur justificatif enregistré lors de l'adhésion</td>
-          </tr>
-          <tr>
-            <th scope="row">Intermédiaire</th>
-            <td>50 % du tarif plein</td>
-            <td>Participation partagée</td>
-          </tr>
-          <tr>
-            <th scope="row">Plein</th>
-            <td>100 % du tarif plein</td>
-            <td>Tarif de référence</td>
-          </tr>
-          <tr>
-            <th scope="row">Urgence</th>
-            <td>0 €</td>
-            <td>Aide d'urgence gratuite</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+      <section aria-labelledby="titre-tarifs" class="bg-white border border-emerald-900/10 rounded-xl p-4 sm:p-5 shadow-sm flex-1">
+        <h2 id="titre-tarifs" class="text-lg sm:text-xl font-bold text-[#23533a] mb-1">Grille tarifaire selon le Quotient Familial (QF)</h2>
+        <p class="text-base text-slate-600 mb-3">Le tarif appliqué dépend de votre tranche de Quotient Familial :</p>
+        <table class="tarif-table w-full border-collapse text-left text-base">
+          <caption class="sr-only">Tranches tarifaires hebdomadaires (v1)</caption>
+          <thead>
+            <tr class="bg-emerald-50 text-[#23533a] border-b border-emerald-900/15">
+              <th scope="col" class="py-2.5 px-3 font-bold rounded-tl-lg">Tranche</th>
+              <th scope="col" class="py-2.5 px-3 font-bold">Participation demandée</th>
+              <th scope="col" class="py-2.5 px-3 font-bold rounded-tr-lg">Précision</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <th scope="row" class="py-2.5 px-3 font-semibold text-[#23533a]">Solidaire</th>
+              <td class="py-2.5 px-3 font-semibold text-slate-900">25 % du tarif plein</td>
+              <td class="py-2.5 px-3 text-slate-600">Tarif réduit sur justificatif enregistré lors de l'adhésion</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <th scope="row" class="py-2.5 px-3 font-semibold text-[#23533a]">Intermédiaire</th>
+              <td class="py-2.5 px-3 font-semibold text-slate-900">50 % du tarif plein</td>
+              <td class="py-2.5 px-3 text-slate-600">Participation partagée</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <th scope="row" class="py-2.5 px-3 font-semibold text-[#23533a]">Plein</th>
+              <td class="py-2.5 px-3 font-semibold text-slate-900">100 % du tarif plein</td>
+              <td class="py-2.5 px-3 text-slate-600">Tarif de référence</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <th scope="row" class="py-2.5 px-3 font-semibold text-[#23533a]">Urgence</th>
+              <td class="py-2.5 px-3 font-bold text-emerald-700">0 €</td>
+              <td class="py-2.5 px-3 text-slate-600">Aide d'urgence gratuite</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
 
-    <section aria-labelledby="titre-fonctionnement">
-      <h2 id="titre-fonctionnement">Fonctionnement et retrait</h2>
-      <ul>
-        <li><strong>Clôture des réservations :</strong> chaque lundi à 12h00.</li>
-        <li><strong>Retrait des paniers :</strong> chaque jeudi de 17h00 à 19h00 à la salle Jean-Moulin.</li>
-        <li><strong>Paiement :</strong> aucun paiement par carte bancaire (CB) en ligne en version 1.</li>
-      </ul>
-      <p>
-        <a href="commande.html">Passer une réservation de panier</a>
-      </p>
+    <section aria-labelledby="titre-fonctionnement" class="lg:col-span-5 bg-white border border-emerald-900/10 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4">
+      <div>
+        <h2 id="titre-fonctionnement" class="text-lg sm:text-xl font-bold text-[#23533a] mb-3">Fonctionnement et retrait</h2>
+        <ul class="space-y-3 text-base">
+          <li class="rounded-lg border border-slate-200 bg-slate-50 p-3">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-900 mb-1">Échéance</span>
+            <p class="text-slate-900"><strong>Clôture des réservations :</strong> chaque lundi à 12h00.</p>
+          </li>
+          <li class="rounded-lg border border-slate-200 bg-slate-50 p-3">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-[#23533a] mb-1">Distribution</span>
+            <p class="text-slate-900"><strong>Retrait des paniers :</strong> chaque jeudi de 17h00 à 19h00 à la salle Jean-Moulin.</p>
+          </li>
+          <li class="rounded-lg border border-slate-200 bg-slate-50 p-3">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-200 text-slate-800 mb-1">Règlement v1</span>
+            <p class="text-slate-900"><strong>Paiement :</strong> aucun paiement par carte bancaire (CB) en ligne en version 1.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="pt-3 border-t border-slate-200">
+        <p class="text-base text-slate-600 mb-3">Réservez votre panier en quelques clics sans dépôt de justificatif fiscal en ligne.</p>
+        <a href="commande.html" class="block w-full text-center px-5 py-3 rounded-lg text-base font-semibold bg-[#23533a] text-white hover:bg-[#193d2b] shadow-sm transition-colors">
+          Passer une réservation de panier
+        </a>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>Les Paniers Solidaires du Val — Retrait jeudi 17h00-19h00, salle Jean-Moulin.</p>
-    <p><a href="commande.html">Accéder au formulaire de commande</a></p>
+  <footer class="bg-white border-t border-emerald-900/10 text-slate-600 text-sm sm:text-base">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+      <p>Les Paniers Solidaires du Val — Retrait jeudi 17h00-19h00, salle Jean-Moulin.</p>
+      <p><a href="commande.html" class="font-semibold text-[#23533a] underline underline-offset-4 hover:text-[#193d2b]">Accéder au formulaire de commande</a></p>
+    </div>
   </footer>
 </body>
 </html>
