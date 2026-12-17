@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Paniers Solidaires du Val — Commande</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Les Paniers Solidaires du Val</h1>
+    <p>Réservation hebdomadaire de panier solidaire.</p>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html">Accueil et tarifs</a></li>
+        <li><a href="commande.html" aria-current="page">Commander un panier</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <p><a href="index.html">Retour à l'accueil et à la grille tarifaire</a></p>
+
+    <section aria-labelledby="titre-commande">
+      <h2 id="titre-commande">Formulaire de réservation de panier</h2>
+      <p>Clôture des réservations le lundi à 12h00. Retrait le jeudi de 17h00 à 19h00 à la salle Jean-Moulin. Aucun paiement par carte bancaire en ligne et aucun justificatif fiscal à déposer sur ce site.</p>
+
+      <form action="#" method="get">
+        <fieldset>
+          <legend>1. Identification du demandeur</legend>
+
+          <fieldset>
+            <legend>Profil du demandeur *</legend>
+            <input type="radio" id="profil-famille" name="profil" value="famille" required>
+            <label for="profil-famille">Famille adhérente</label>
+
+            <input type="radio" id="profil-benevole" name="profil" value="benevole">
+            <label for="profil-benevole">Bénévole</label>
+          </fieldset>
+
+          <div>
+            <label for="nom">Nom *</label>
+            <input type="text" id="nom" name="nom" required minlength="2" maxlength="50" autocomplete="family-name">
+          </div>
+
+          <div>
+            <label for="prenom">Prénom *</label>
+            <input type="text" id="prenom" name="prenom" required minlength="2" maxlength="50" autocomplete="given-name">
+          </div>
+
+          <div>
+            <label for="numero_adherent">Numéro d'adhérent (facultatif)</label>
+            <input type="text" id="numero_adherent" name="numero_adherent" minlength="4" maxlength="20" placeholder="Ex. PSV-1024">
+          </div>
+
+          <div>
+            <label for="email">Adresse e-mail *</label>
+            <input type="email" id="email" name="email" required minlength="5" maxlength="100" autocomplete="email" placeholder="exemple@domaine.fr">
+          </div>
+
+          <div>
+            <label for="telephone">Téléphone *</label>
+            <input type="tel" id="telephone" name="telephone" required minlength="10" maxlength="14" pattern="^0[1-9](?:[ .-]?[0-9]{2}){4}$" autocomplete="tel" placeholder="06 12 34 56 78">
+          </div>
+
+          <div>
+            <label for="taille_foyer">Nombre de personnes dans le foyer *</label>
+            <input type="number" id="taille_foyer" name="taille_foyer" required min="1" max="15">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Choix du panier et du tarif</legend>
+
+          <div>
+            <label for="tranche_qf">Tranche tarifaire (Quotient Familial) *</label>
+            <select id="tranche_qf" name="tranche_qf" required>
+              <option value="">-- Choisir une tranche --</option>
+              <option value="solidaire">Solidaire (25 % du tarif plein)</option>
+              <option value="intermediaire">Intermédiaire (50 % du tarif plein)</option>
+              <option value="plein">Plein (100 % du tarif plein)</option>
+              <option value="urgence">Urgence (0 €)</option>
+            </select>
+          </div>
+
+          <fieldset>
+            <legend>Format du panier *</legend>
+            <input type="radio" id="format-s" name="format_panier" value="S" required>
+            <label for="format-s">Panier S (petit foyer)</label>
+
+            <input type="radio" id="format-m" name="format_panier" value="M">
+            <label for="format-m">Panier M (foyer intermédiaire)</label>
+
+            <input type="radio" id="format-l" name="format_panier" value="L">
+            <label for="format-l">Panier L (grand foyer)</label>
+          </fieldset>
+
+          <div>
+            <label for="quantite">Quantité de paniers *</label>
+            <input type="number" id="quantite" name="quantite" required min="1" max="2" value="1">
+          </div>
+
+          <div>
+            <label for="creneau_retrait">Créneau de retrait (jeudi, salle Jean-Moulin) *</label>
+            <select id="creneau_retrait" name="creneau_retrait" required>
+              <option value="">-- Choisir un créneau --</option>
+              <option value="17h00-17h30">Jeudi 17h00 - 17h30</option>
+              <option value="17h30-18h00">Jeudi 17h30 - 18h00</option>
+              <option value="18h00-18h30">Jeudi 18h00 - 18h30</option>
+              <option value="18h30-19h00">Jeudi 18h30 - 19h00</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="commentaire">Commentaire ou précision (facultatif)</label>
+            <textarea id="commentaire" name="commentaire" rows="4" maxlength="300" placeholder="Allergies, procuration, précision bénévole..."></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Consentement et validation</legend>
+
+          <div>
+            <input type="checkbox" id="consentement_rappels" name="consentement_rappels" value="oui">
+            <label for="consentement_rappels">J'accepte de recevoir des rappels (clôture lundi 12h00 et retrait jeudi 17h00-19h00).</label>
+          </div>
+
+          <div>
+            <input type="checkbox" id="engagement_reglement" name="engagement_reglement" value="oui" required>
+            <label for="engagement_reglement">Je confirme avoir pris connaissance de la clôture le lundi à 12h00 et du retrait le jeudi à la salle Jean-Moulin. *</label>
+          </div>
+        </fieldset>
+
+        <div>
+          <button type="submit">Envoyer la réservation</button>
+          <button type="reset">Effacer le formulaire</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Les Paniers Solidaires du Val — Retrait jeudi 17h00-19h00, salle Jean-Moulin.</p>
+    <p><a href="index.html">Retour à l'accueil</a></p>
+  </footer>
+</body>
+</html>
