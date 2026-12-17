@@ -1,0 +1,7 @@
+/* Feuille de style principale — Les Paniers Solidaires du Val */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
