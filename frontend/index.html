@@ -6,13 +6,20 @@
   <title>Les Paniers Solidaires du Val — Accueil</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
 </head>
 <body class="min-h-screen flex flex-col bg-[#f5f7f5] text-slate-800 antialiased overflow-x-hidden">
-  <header class="bg-white border-b border-emerald-900/10 shadow-sm">
+  <header class="bg-white/95 backdrop-blur border-b border-emerald-900/10 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-      <div>
-        <h1 class="text-xl sm:text-2xl font-bold text-[#23533a] tracking-tight">Les Paniers Solidaires du Val</h1>
-        <p class="text-sm sm:text-base text-slate-600">Des paniers alimentaires locaux et accessibles selon votre Quotient Familial.</p>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-[#23533a] tracking-tight">Les Paniers Solidaires du Val</h1>
+          <p class="text-sm sm:text-base text-slate-600">Paniers alimentaires locaux selon votre Quotient Familial.</p>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-emerald-50 text-[#23533a] border border-emerald-900/15">
+          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" aria-hidden="true"></span>
+          <span id="deadline-badge">Clôture lundi 12h00</span>
+        </span>
       </div>
       <nav aria-label="Navigation principale">
         <ul class="flex flex-col sm:flex-row gap-2">
@@ -33,33 +40,35 @@
 
   <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-4 lg:py-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
     <div class="lg:col-span-7 flex flex-col gap-4">
-      <section aria-labelledby="titre-paniers" class="bg-white border border-emerald-900/10 rounded-xl p-4 sm:p-5 shadow-sm">
+      <section aria-labelledby="titre-paniers" class="animate-enter bg-white border border-emerald-900/10 rounded-xl p-4 sm:p-5 shadow-sm" style="--delay: 40ms;">
         <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
           <h2 id="titre-paniers" class="text-lg sm:text-xl font-bold text-[#23533a]">Nos formats de paniers</h2>
-          <p class="text-sm sm:text-base text-slate-600">Trois formats hebdomadaires selon la taille de votre foyer</p>
+          <p class="text-sm text-slate-600">Cliquez sur un format pour le présélectionner</p>
         </div>
-        <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <li class="rounded-lg border border-emerald-900/15 bg-emerald-50/50 p-3 transition-colors hover:bg-emerald-50">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button type="button" data-select-format="S" aria-pressed="false" class="text-left rounded-lg border border-emerald-900/15 bg-emerald-50/40 p-3 transition-all hover:-translate-y-0.5 hover:shadow-sm hover:bg-emerald-50 cursor-pointer">
             <span class="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#23533a] text-white mb-1.5">Format S</span>
             <p class="text-base font-semibold text-slate-900">Panier S</p>
-            <p class="text-sm sm:text-base text-slate-600">Format individuel ou petit foyer.</p>
-          </li>
-          <li class="rounded-lg border border-emerald-900/15 bg-emerald-50/50 p-3 transition-colors hover:bg-emerald-50">
+            <p class="text-sm sm:text-base text-slate-600">Individuel ou petit foyer.</p>
+          </button>
+          <button type="button" data-select-format="M" aria-pressed="false" class="text-left rounded-lg border border-emerald-900/15 bg-emerald-50/40 p-3 transition-all hover:-translate-y-0.5 hover:shadow-sm hover:bg-emerald-50 cursor-pointer">
             <span class="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#23533a] text-white mb-1.5">Format M</span>
             <p class="text-base font-semibold text-slate-900">Panier M</p>
-            <p class="text-sm sm:text-base text-slate-600">Format foyer intermédiaire.</p>
-          </li>
-          <li class="rounded-lg border border-emerald-900/15 bg-emerald-50/50 p-3 transition-colors hover:bg-emerald-50">
+            <p class="text-sm sm:text-base text-slate-600">Foyer intermédiaire.</p>
+          </button>
+          <button type="button" data-select-format="L" aria-pressed="false" class="text-left rounded-lg border border-emerald-900/15 bg-emerald-50/40 p-3 transition-all hover:-translate-y-0.5 hover:shadow-sm hover:bg-emerald-50 cursor-pointer">
             <span class="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#23533a] text-white mb-1.5">Format L</span>
             <p class="text-base font-semibold text-slate-900">Panier L</p>
-            <p class="text-sm sm:text-base text-slate-600">Format grand foyer ou famille nombreuse.</p>
-          </li>
-        </ul>
+            <p class="text-sm sm:text-base text-slate-600">Grand foyer / famille nombreuse.</p>
+          </button>
+        </div>
       </section>
 
-      <section aria-labelledby="titre-tarifs" class="bg-white border border-emerald-900/10 rounded-xl p-4 sm:p-5 shadow-sm flex-1">
-        <h2 id="titre-tarifs" class="text-lg sm:text-xl font-bold text-[#23533a] mb-1">Grille tarifaire selon le Quotient Familial (QF)</h2>
-        <p class="text-base text-slate-600 mb-3">Le tarif appliqué dépend de votre tranche de Quotient Familial :</p>
+      <section aria-labelledby="titre-tarifs" class="animate-enter bg-white border border-emerald-900/10 rounded-xl p-4 sm:p-5 shadow-sm flex-1" style="--delay: 110ms;">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <h2 id="titre-tarifs" class="text-lg sm:text-xl font-bold text-[#23533a]">Grille tarifaire selon le Quotient Familial (QF)</h2>
+          <span class="text-sm text-slate-600">Cliquez sur une ligne pour la sélectionner</span>
+        </div>
         <table class="tarif-table w-full border-collapse text-left text-base">
           <caption class="sr-only">Tranches tarifaires hebdomadaires (v1)</caption>
           <thead>
@@ -70,22 +79,22 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200">
-            <tr class="hover:bg-slate-50/80 transition-colors">
+            <tr data-select-tranche="solidaire" tabindex="0" role="button" aria-pressed="false" class="hover:bg-emerald-50/50 transition-colors cursor-pointer">
               <th scope="row" class="py-2.5 px-3 font-semibold text-[#23533a]">Solidaire</th>
               <td class="py-2.5 px-3 font-semibold text-slate-900">25 % du tarif plein</td>
-              <td class="py-2.5 px-3 text-slate-600">Tarif réduit sur justificatif enregistré lors de l'adhésion</td>
+              <td class="py-2.5 px-3 text-slate-600">Justificatif enregistré lors de l'adhésion</td>
             </tr>
-            <tr class="hover:bg-slate-50/80 transition-colors">
+            <tr data-select-tranche="intermediaire" tabindex="0" role="button" aria-pressed="false" class="hover:bg-emerald-50/50 transition-colors cursor-pointer">
               <th scope="row" class="py-2.5 px-3 font-semibold text-[#23533a]">Intermédiaire</th>
               <td class="py-2.5 px-3 font-semibold text-slate-900">50 % du tarif plein</td>
               <td class="py-2.5 px-3 text-slate-600">Participation partagée</td>
             </tr>
-            <tr class="hover:bg-slate-50/80 transition-colors">
+            <tr data-select-tranche="plein" tabindex="0" role="button" aria-pressed="false" class="hover:bg-emerald-50/50 transition-colors cursor-pointer">
               <th scope="row" class="py-2.5 px-3 font-semibold text-[#23533a]">Plein</th>
               <td class="py-2.5 px-3 font-semibold text-slate-900">100 % du tarif plein</td>
               <td class="py-2.5 px-3 text-slate-600">Tarif de référence</td>
             </tr>
-            <tr class="hover:bg-slate-50/80 transition-colors">
+            <tr data-select-tranche="urgence" tabindex="0" role="button" aria-pressed="false" class="hover:bg-emerald-50/50 transition-colors cursor-pointer">
               <th scope="row" class="py-2.5 px-3 font-semibold text-[#23533a]">Urgence</th>
               <td class="py-2.5 px-3 font-bold text-emerald-700">0 €</td>
               <td class="py-2.5 px-3 text-slate-600">Aide d'urgence gratuite</td>
@@ -95,29 +104,34 @@
       </section>
     </div>
 
-    <section aria-labelledby="titre-fonctionnement" class="lg:col-span-5 bg-white border border-emerald-900/10 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4">
+    <section aria-labelledby="titre-fonctionnement" class="animate-enter lg:col-span-5 bg-white border border-emerald-900/10 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3" style="--delay: 180ms;">
       <div>
-        <h2 id="titre-fonctionnement" class="text-lg sm:text-xl font-bold text-[#23533a] mb-3">Fonctionnement et retrait</h2>
-        <ul class="space-y-3 text-base">
-          <li class="rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <span class="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-900 mb-1">Échéance</span>
+        <h2 id="titre-fonctionnement" class="text-lg sm:text-xl font-bold text-[#23533a] mb-2.5">Fonctionnement et retrait</h2>
+        <ul class="space-y-2.5 text-base">
+          <li class="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-900 mb-0.5">Échéance</span>
             <p class="text-slate-900"><strong>Clôture des réservations :</strong> chaque lundi à 12h00.</p>
           </li>
-          <li class="rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <span class="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-[#23533a] mb-1">Distribution</span>
-            <p class="text-slate-900"><strong>Retrait des paniers :</strong> chaque jeudi de 17h00 à 19h00 à la salle Jean-Moulin.</p>
+          <li class="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-[#23533a] mb-0.5">Distribution</span>
+            <p class="text-slate-900"><strong>Retrait des paniers :</strong> jeudi de 17h00 à 19h00, salle Jean-Moulin.</p>
           </li>
-          <li class="rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <span class="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-200 text-slate-800 mb-1">Règlement v1</span>
-            <p class="text-slate-900"><strong>Paiement :</strong> aucun paiement par carte bancaire (CB) en ligne en version 1.</p>
+          <li class="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-200 text-slate-800 mb-0.5">Règlement v1</span>
+            <p class="text-slate-900"><strong>Paiement :</strong> aucun paiement par carte bancaire (CB) en ligne en v1.</p>
           </li>
         </ul>
       </div>
 
-      <div class="pt-3 border-t border-slate-200">
-        <p class="text-base text-slate-600 mb-3">Réservez votre panier en quelques clics sans dépôt de justificatif fiscal en ligne.</p>
-        <a href="commande.html" class="block w-full text-center px-5 py-3 rounded-lg text-base font-semibold bg-[#23533a] text-white hover:bg-[#193d2b] shadow-sm transition-colors">
-          Passer une réservation de panier
+      <div class="rounded-lg border border-emerald-900/15 bg-emerald-50/60 p-3">
+        <p class="text-xs font-bold uppercase tracking-wider text-[#23533a] mb-1">Votre sélection rapide</p>
+        <p class="text-sm sm:text-base text-slate-800">Format : <strong id="preview-format">Aucun format présélectionné</strong></p>
+        <p class="text-sm sm:text-base text-slate-800">Tranche : <strong id="preview-tranche">Aucune tranche présélectionnée</strong></p>
+      </div>
+
+      <div>
+        <a id="cta-commande" href="commande.html" class="block w-full text-center px-5 py-3 rounded-lg text-base font-semibold bg-[#23533a] text-white hover:bg-[#193d2b] shadow-sm transition-all hover:-translate-y-0.5">
+          Passer une réservation de panier →
         </a>
       </div>
     </section>

@@ -6,13 +6,20 @@
   <title>Les Paniers Solidaires du Val — Commande</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
 </head>
 <body class="min-h-screen flex flex-col bg-[#f5f7f5] text-slate-800 antialiased overflow-x-hidden">
-  <header class="bg-white border-b border-emerald-900/10 shadow-sm">
+  <header class="bg-white/95 backdrop-blur border-b border-emerald-900/10 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-      <div>
-        <h1 class="text-xl sm:text-2xl font-bold text-[#23533a] tracking-tight">Les Paniers Solidaires du Val</h1>
-        <p class="text-sm sm:text-base text-slate-600">Réservation hebdomadaire de panier solidaire.</p>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-[#23533a] tracking-tight">Les Paniers Solidaires du Val</h1>
+          <p class="text-sm sm:text-base text-slate-600">Réservation hebdomadaire de panier solidaire.</p>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-emerald-50 text-[#23533a] border border-emerald-900/15">
+          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" aria-hidden="true"></span>
+          <span id="deadline-badge">Clôture lundi 12h00</span>
+        </span>
       </div>
       <nav aria-label="Navigation principale">
         <ul class="flex flex-col sm:flex-row gap-2">
@@ -31,11 +38,9 @@
     </div>
   </header>
 
-  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-4">
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-      <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
-        <a href="index.html" class="font-semibold text-[#23533a] underline underline-offset-4 hover:text-[#193d2b]">← Retour à l'accueil et à la grille tarifaire</a>
-      </div>
+      <a href="index.html" class="text-sm sm:text-base font-semibold text-[#23533a] underline underline-offset-4 hover:text-[#193d2b]">← Retour à l'accueil et à la grille tarifaire</a>
       <div class="flex flex-wrap gap-1.5 text-xs sm:text-sm">
         <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-medium">Clôture : lundi 12h00</span>
         <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#23533a] font-medium">Retrait : jeudi 17h00-19h00 · Salle Jean-Moulin</span>
@@ -43,138 +48,173 @@
       </div>
     </div>
 
-    <section aria-labelledby="titre-commande" class="bg-white border border-emerald-900/10 rounded-xl p-4 sm:p-5 shadow-sm">
-      <h2 id="titre-commande" class="text-lg sm:text-xl font-bold text-[#23533a] mb-3">Formulaire de réservation de panier</h2>
-
-      <form action="#" method="get" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <fieldset class="lg:col-span-6 min-w-0 border border-slate-200 rounded-lg p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50/50">
-          <legend class="px-2 text-base font-bold text-[#23533a]">1. Identification du demandeur</legend>
-
-          <fieldset class="sm:col-span-2 min-w-0 border border-slate-200 rounded-lg px-3 py-2 bg-white">
-            <legend class="px-1.5 text-sm sm:text-base font-semibold text-slate-800">Profil du demandeur *</legend>
-            <div class="flex flex-wrap gap-x-5 gap-y-2 pt-0.5">
-              <div class="flex items-center gap-2">
-                <input type="radio" id="profil-famille" name="profil" value="famille" required class="w-4 h-4">
-                <label for="profil-famille" class="text-base text-slate-800 cursor-pointer">Famille adhérente</label>
-              </div>
-              <div class="flex items-center gap-2">
-                <input type="radio" id="profil-benevole" name="profil" value="benevole" class="w-4 h-4">
-                <label for="profil-benevole" class="text-base text-slate-800 cursor-pointer">Bénévole</label>
-              </div>
+    <form id="commande-form" action="#" method="get" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+      <section aria-labelledby="titre-commande" class="animate-enter lg:col-span-8 bg-white border border-emerald-900/10 rounded-xl p-4 shadow-sm flex flex-col gap-3" style="--delay: 40ms;">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <h2 id="titre-commande" class="text-lg sm:text-xl font-bold text-[#23533a]">Formulaire de réservation</h2>
+          <div class="flex items-center gap-2 min-w-[210px]">
+            <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden" aria-hidden="true">
+              <div id="form-progress-bar" class="h-full bg-[#23533a] rounded-full transition-all duration-300" style="width: 0%;"></div>
             </div>
-          </fieldset>
-
-          <div class="flex flex-col gap-1">
-            <label for="nom" class="text-base font-semibold text-slate-800">Nom *</label>
-            <input type="text" id="nom" name="nom" required minlength="2" maxlength="50" autocomplete="family-name" class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
+            <span id="form-progress-label" class="text-xs font-semibold text-slate-600 whitespace-nowrap">0/11 requis (0 %)</span>
           </div>
+        </div>
 
-          <div class="flex flex-col gap-1">
-            <label for="prenom" class="text-base font-semibold text-slate-800">Prénom *</label>
-            <input type="text" id="prenom" name="prenom" required minlength="2" maxlength="50" autocomplete="given-name" class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
-          </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <fieldset class="min-w-0 border border-slate-200 rounded-lg p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-50/50">
+            <legend class="px-1.5 text-sm sm:text-base font-bold text-[#23533a]">1. Demandeur</legend>
 
-          <div class="flex flex-col gap-1">
-            <label for="numero_adherent" class="text-base font-semibold text-slate-800">N° d'adhérent (facultatif)</label>
-            <input type="text" id="numero_adherent" name="numero_adherent" minlength="4" maxlength="20" pattern="^[A-Za-z0-9-]+$" title="Lettres, chiffres et tirets uniquement (4 à 20 caractères, ex. PSV-1024)" placeholder="Ex. PSV-1024" class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
-          </div>
-
-          <div class="flex flex-col gap-1">
-            <label for="taille_foyer" class="text-base font-semibold text-slate-800">Personnes dans le foyer *</label>
-            <input type="number" id="taille_foyer" name="taille_foyer" required min="1" max="15" step="1" class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
-          </div>
-
-          <div class="flex flex-col gap-1">
-            <label for="email" class="text-base font-semibold text-slate-800">Adresse e-mail *</label>
-            <input type="email" id="email" name="email" required minlength="5" maxlength="100" autocomplete="email" placeholder="exemple@domaine.fr" class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
-          </div>
-
-          <div class="flex flex-col gap-1">
-            <label for="telephone" class="text-base font-semibold text-slate-800">Téléphone *</label>
-            <input type="tel" id="telephone" name="telephone" required minlength="10" maxlength="14" pattern="^0[1-9](?:[ .-]?[0-9]{2}){4}$" title="Numéro français à 10 chiffres commençant par 0 (ex. 06 12 34 56 78)" autocomplete="tel" placeholder="06 12 34 56 78" class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
-          </div>
-        </fieldset>
-
-        <div class="lg:col-span-6 flex flex-col gap-3">
-          <fieldset class="min-w-0 border border-slate-200 rounded-lg p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-6 gap-3 bg-slate-50/50">
-            <legend class="px-2 text-base font-bold text-[#23533a]">2. Choix du panier et du tarif</legend>
-
-            <div class="sm:col-span-3 flex flex-col gap-1">
-              <label for="tranche_qf" class="text-base font-semibold text-slate-800">Tranche tarifaire (QF) *</label>
-              <select id="tranche_qf" name="tranche_qf" required class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
-                <option value="">-- Choisir une tranche --</option>
-                <option value="solidaire">Solidaire (25 % du tarif plein)</option>
-                <option value="intermediaire">Intermédiaire (50 % du tarif plein)</option>
-                <option value="plein">Plein (100 % du tarif plein)</option>
-                <option value="urgence">Urgence (0 €)</option>
-              </select>
-            </div>
-
-            <div class="sm:col-span-3 flex flex-col gap-1">
-              <label for="creneau_retrait" class="text-base font-semibold text-slate-800">Créneau (jeudi, Jean-Moulin) *</label>
-              <select id="creneau_retrait" name="creneau_retrait" required class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
-                <option value="">-- Choisir un créneau --</option>
-                <option value="17h00-17h30">Jeudi 17h00 - 17h30</option>
-                <option value="17h30-18h00">Jeudi 17h30 - 18h00</option>
-                <option value="18h00-18h30">Jeudi 18h00 - 18h30</option>
-                <option value="18h30-19h00">Jeudi 18h30 - 19h00</option>
-              </select>
-            </div>
-
-            <fieldset class="sm:col-span-4 min-w-0 border border-slate-200 rounded-lg px-3 py-2 bg-white">
-              <legend class="px-1.5 text-sm sm:text-base font-semibold text-slate-800">Format du panier *</legend>
-              <div class="flex flex-wrap gap-x-4 gap-y-1.5 pt-0.5">
-                <div class="flex items-center gap-1.5">
-                  <input type="radio" id="format-s" name="format_panier" value="S" required class="w-4 h-4">
-                  <label for="format-s" class="text-base text-slate-800 cursor-pointer">S (petit)</label>
+            <fieldset class="sm:col-span-2 min-w-0 border-0 p-0 m-0">
+              <legend class="text-sm sm:text-base font-semibold text-slate-800 mb-1">Profil du demandeur *</legend>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="choice-card flex items-center gap-2 rounded-lg border border-slate-300 bg-white pl-2.5 transition-all cursor-pointer">
+                  <input type="radio" id="profil-famille" name="profil" value="famille" required class="w-4 h-4 shrink-0">
+                  <label for="profil-famille" class="py-1.5 pr-2.5 text-sm sm:text-base text-slate-800 cursor-pointer flex-1">Famille adhérente</label>
                 </div>
-                <div class="flex items-center gap-1.5">
-                  <input type="radio" id="format-m" name="format_panier" value="M" class="w-4 h-4">
-                  <label for="format-m" class="text-base text-slate-800 cursor-pointer">M (moyen)</label>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <input type="radio" id="format-l" name="format_panier" value="L" class="w-4 h-4">
-                  <label for="format-l" class="text-base text-slate-800 cursor-pointer">L (grand)</label>
+                <div class="choice-card flex items-center gap-2 rounded-lg border border-slate-300 bg-white pl-2.5 transition-all cursor-pointer">
+                  <input type="radio" id="profil-benevole" name="profil" value="benevole" class="w-4 h-4 shrink-0">
+                  <label for="profil-benevole" class="py-1.5 pr-2.5 text-sm sm:text-base text-slate-800 cursor-pointer flex-1">Bénévole</label>
                 </div>
               </div>
             </fieldset>
 
-            <div class="sm:col-span-2 flex flex-col gap-1">
-              <label for="quantite" class="text-base font-semibold text-slate-800">Quantité *</label>
-              <input type="number" id="quantite" name="quantite" required min="1" max="2" step="1" value="1" class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg">
+            <div class="flex flex-col gap-0.5">
+              <label for="nom" class="text-sm sm:text-base font-semibold text-slate-800">Nom *</label>
+              <input type="text" id="nom" name="nom" required minlength="2" maxlength="50" autocomplete="family-name" class="w-full px-2.5 py-1.5 text-base bg-white border border-slate-300 rounded-lg">
             </div>
 
-            <div class="sm:col-span-6 flex flex-col gap-1">
-              <label for="commentaire" class="text-base font-semibold text-slate-800">Commentaire ou précision (facultatif)</label>
-              <textarea id="commentaire" name="commentaire" rows="2" maxlength="300" placeholder="Allergies, procuration, précision bénévole..." class="w-full px-3 py-2 text-base bg-white border border-slate-300 rounded-lg resize-y"></textarea>
+            <div class="flex flex-col gap-0.5">
+              <label for="prenom" class="text-sm sm:text-base font-semibold text-slate-800">Prénom *</label>
+              <input type="text" id="prenom" name="prenom" required minlength="2" maxlength="50" autocomplete="given-name" class="w-full px-2.5 py-1.5 text-base bg-white border border-slate-300 rounded-lg">
+            </div>
+
+            <div class="flex flex-col gap-0.5">
+              <label for="numero_adherent" class="text-sm sm:text-base font-semibold text-slate-800">N° d'adhérent (facultatif)</label>
+              <input type="text" id="numero_adherent" name="numero_adherent" minlength="4" maxlength="20" pattern="^[A-Za-z0-9-]+$" title="Lettres, chiffres et tirets uniquement (4 à 20 caractères, ex. PSV-1024)" placeholder="Ex. PSV-1024" class="w-full px-2.5 py-1.5 text-base bg-white border border-slate-300 rounded-lg">
+            </div>
+
+            <div class="flex flex-col gap-0.5">
+              <label for="taille_foyer" class="text-sm sm:text-base font-semibold text-slate-800">Foyer (pers.) *</label>
+              <input type="number" id="taille_foyer" name="taille_foyer" required min="1" max="15" step="1" class="w-full px-2.5 py-1.5 text-base bg-white border border-slate-300 rounded-lg">
+            </div>
+
+            <div class="flex flex-col gap-0.5">
+              <label for="email" class="text-sm sm:text-base font-semibold text-slate-800">Adresse e-mail *</label>
+              <input type="email" id="email" name="email" required minlength="5" maxlength="100" autocomplete="email" placeholder="exemple@domaine.fr" class="w-full px-2.5 py-1.5 text-base bg-white border border-slate-300 rounded-lg">
+            </div>
+
+            <div class="flex flex-col gap-0.5">
+              <label for="telephone" class="text-sm sm:text-base font-semibold text-slate-800">Téléphone *</label>
+              <input type="tel" id="telephone" name="telephone" required minlength="10" maxlength="14" pattern="^0[1-9](?:[ .-]?[0-9]{2}){4}$" title="Numéro français à 10 chiffres commençant par 0 (ex. 06 12 34 56 78)" autocomplete="tel" placeholder="06 12 34 56 78" class="w-full px-2.5 py-1.5 text-base bg-white border border-slate-300 rounded-lg">
             </div>
           </fieldset>
 
-          <fieldset class="min-w-0 border border-slate-200 rounded-lg px-3.5 py-3 space-y-2 bg-slate-50/50">
-            <legend class="px-2 text-base font-bold text-[#23533a]">3. Consentement et validation</legend>
+          <fieldset class="min-w-0 border border-slate-200 rounded-lg p-3 grid grid-cols-1 sm:grid-cols-6 gap-2.5 bg-slate-50/50">
+            <legend class="px-1.5 text-sm sm:text-base font-bold text-[#23533a]">2. Panier &amp; retrait</legend>
 
-            <div class="flex items-start gap-2.5">
-              <input type="checkbox" id="consentement_rappels" name="consentement_rappels" value="oui" class="w-4 h-4 mt-1 shrink-0">
-              <label for="consentement_rappels" class="text-base text-slate-800 leading-snug cursor-pointer">J'accepte de recevoir des rappels (clôture lundi 12h00 et retrait jeudi 17h00-19h00).</label>
+            <div class="sm:col-span-3 flex flex-col gap-0.5">
+              <label for="tranche_qf" class="text-sm sm:text-base font-semibold text-slate-800">Tranche QF *</label>
+              <select id="tranche_qf" name="tranche_qf" required class="w-full px-2.5 py-1.5 text-base bg-white border border-slate-300 rounded-lg">
+                <option value="">-- Choisir --</option>
+                <option value="solidaire">Solidaire (25 %)</option>
+                <option value="intermediaire">Intermédiaire (50 %)</option>
+                <option value="plein">Plein (100 %)</option>
+                <option value="urgence">Urgence (0 €)</option>
+              </select>
             </div>
 
-            <div class="flex items-start gap-2.5">
-              <input type="checkbox" id="engagement_reglement" name="engagement_reglement" value="oui" required class="w-4 h-4 mt-1 shrink-0">
-              <label for="engagement_reglement" class="text-base text-slate-800 leading-snug cursor-pointer">Je confirme avoir pris connaissance de la clôture le lundi à 12h00 et du retrait le jeudi à la salle Jean-Moulin. *</label>
+            <div class="sm:col-span-3 flex flex-col gap-0.5">
+              <label for="creneau_retrait" class="text-sm sm:text-base font-semibold text-slate-800">Créneau jeudi *</label>
+              <select id="creneau_retrait" name="creneau_retrait" required class="w-full px-2.5 py-1.5 text-base bg-white border border-slate-300 rounded-lg">
+                <option value="">-- Choisir --</option>
+                <option value="17h00-17h30">17h00 - 17h30</option>
+                <option value="17h30-18h00">17h30 - 18h00</option>
+                <option value="18h00-18h30">18h00 - 18h30</option>
+                <option value="18h30-19h00">18h30 - 19h00</option>
+              </select>
+            </div>
+
+            <fieldset class="sm:col-span-4 min-w-0 border-0 p-0 m-0">
+              <legend class="text-sm sm:text-base font-semibold text-slate-800 mb-1">Format *</legend>
+              <div class="grid grid-cols-3 gap-1.5">
+                <div class="choice-card flex items-center gap-1 rounded-lg border border-slate-300 bg-white pl-2 transition-all cursor-pointer">
+                  <input type="radio" id="format-s" name="format_panier" value="S" required class="w-4 h-4 shrink-0">
+                  <label for="format-s" class="py-1.5 pr-2 text-base font-semibold text-slate-800 cursor-pointer flex-1 text-center">S</label>
+                </div>
+                <div class="choice-card flex items-center gap-1 rounded-lg border border-slate-300 bg-white pl-2 transition-all cursor-pointer">
+                  <input type="radio" id="format-m" name="format_panier" value="M" class="w-4 h-4 shrink-0">
+                  <label for="format-m" class="py-1.5 pr-2 text-base font-semibold text-slate-800 cursor-pointer flex-1 text-center">M</label>
+                </div>
+                <div class="choice-card flex items-center gap-1 rounded-lg border border-slate-300 bg-white pl-2 transition-all cursor-pointer">
+                  <input type="radio" id="format-l" name="format_panier" value="L" class="w-4 h-4 shrink-0">
+                  <label for="format-l" class="py-1.5 pr-2 text-base font-semibold text-slate-800 cursor-pointer flex-1 text-center">L</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="sm:col-span-2 flex flex-col gap-0.5">
+              <label for="quantite" class="text-sm sm:text-base font-semibold text-slate-800">Quantité *</label>
+              <input type="number" id="quantite" name="quantite" required min="1" max="2" step="1" value="1" class="w-full px-2.5 py-1.5 text-base bg-white border border-slate-300 rounded-lg">
+            </div>
+
+            <div class="sm:col-span-6 flex flex-col gap-0.5">
+              <label for="commentaire" class="text-sm sm:text-base font-semibold text-slate-800">Commentaire (facultatif)</label>
+              <textarea id="commentaire" name="commentaire" rows="2" maxlength="300" placeholder="Allergies, procuration, précision bénévole..." class="w-full px-2.5 py-1.5 text-base bg-white border border-slate-300 rounded-lg resize-none"></textarea>
             </div>
           </fieldset>
-
-          <div class="flex flex-col sm:flex-row gap-3">
-            <button type="submit" class="sm:flex-1 px-5 py-2.5 rounded-lg text-base font-semibold bg-[#23533a] text-white hover:bg-[#193d2b] shadow-sm transition-colors cursor-pointer">
-              Envoyer la réservation
-            </button>
-            <button type="reset" class="px-5 py-2.5 rounded-lg text-base font-semibold bg-white text-[#23533a] border border-emerald-900/25 hover:bg-emerald-50 transition-colors cursor-pointer">
-              Effacer le formulaire
-            </button>
-          </div>
         </div>
-      </form>
-    </section>
+
+        <fieldset class="min-w-0 border border-slate-200 rounded-lg px-3.5 py-2.5 space-y-1.5 bg-slate-50/50">
+          <legend class="px-1.5 text-sm sm:text-base font-bold text-[#23533a]">3. Consentement et validation</legend>
+          <div class="flex items-start gap-2.5">
+            <input type="checkbox" id="consentement_rappels" name="consentement_rappels" value="oui" class="w-4 h-4 mt-1 shrink-0">
+            <label for="consentement_rappels" class="text-sm sm:text-base text-slate-800 leading-snug cursor-pointer">J'accepte de recevoir des rappels (clôture lundi 12h00 et retrait jeudi 17h00-19h00).</label>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <input type="checkbox" id="engagement_reglement" name="engagement_reglement" value="oui" required class="w-4 h-4 mt-1 shrink-0">
+            <label for="engagement_reglement" class="text-sm sm:text-base text-slate-800 leading-snug cursor-pointer">Je confirme avoir pris connaissance de la clôture le lundi à 12h00 et du retrait le jeudi à la salle Jean-Moulin. *</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <aside aria-label="Aperçu de la réservation" class="animate-enter lg:col-span-4 bg-white border border-emerald-900/10 rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3" style="--delay: 120ms;">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
+            <h2 class="text-lg font-bold text-[#23533a]">Aperçu en direct</h2>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-50 text-[#23533a] border border-emerald-900/15">v1 sans CB</span>
+          </div>
+
+          <dl class="space-y-2 text-sm sm:text-base">
+            <div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Demandeur</dt>
+              <dd id="live-demandeur" class="font-medium text-slate-900">Demandeur non renseigné</dd>
+              <dd id="live-contact" class="text-sm text-slate-600">Coordonnées à compléter</dd>
+            </div>
+            <div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Panier &amp; participation</dt>
+              <dd id="live-panier" class="font-medium text-slate-900">Format à choisir (S, M ou L)</dd>
+              <dd id="live-tarif" class="font-semibold text-[#23533a]">Tranche QF à sélectionner</dd>
+            </div>
+            <div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Retrait &amp; rappels</dt>
+              <dd id="live-retrait" class="font-medium text-slate-900">Créneau du jeudi à choisir</dd>
+              <dd id="live-rappels" class="text-sm text-slate-600">Rappels non activés (facultatif)</dd>
+            </div>
+          </dl>
+
+          <p id="smart-hint" class="hidden rounded-lg border border-emerald-900/20 bg-emerald-50 px-3 py-2 text-sm text-[#23533a] font-medium"></p>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-2 border-t border-slate-200">
+          <button type="submit" class="w-full px-5 py-2.5 rounded-lg text-base font-semibold bg-[#23533a] text-white hover:bg-[#193d2b] shadow-sm transition-all hover:-translate-y-0.5 cursor-pointer">
+            Envoyer la réservation
+          </button>
+          <button type="reset" class="w-full px-5 py-2 rounded-lg text-base font-semibold bg-white text-[#23533a] border border-emerald-900/25 hover:bg-emerald-50 transition-colors cursor-pointer">
+            Effacer le formulaire
+          </button>
+        </div>
+      </aside>
+    </form>
   </main>
 
   <footer class="bg-white border-t border-emerald-900/10 text-slate-600 text-sm sm:text-base">
@@ -183,5 +223,37 @@
       <p><a href="index.html" class="font-semibold text-[#23533a] underline underline-offset-4 hover:text-[#193d2b]">Retour à l'accueil</a></p>
     </div>
   </footer>
+
+  <!-- Modale récapitulative après soumission -->
+  <div id="recap-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-titre" aria-hidden="true">
+    <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
+    <div class="modal-panel-animate relative z-10 w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white border border-emerald-900/15 shadow-2xl p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-200 pb-3 mb-4">
+        <div class="flex items-center gap-3">
+          <span class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-100 text-[#23533a] font-bold text-lg shrink-0" aria-hidden="true">✓</span>
+          <div>
+            <h2 id="modal-titre" class="text-lg sm:text-xl font-bold text-[#23533a]">Récapitulatif de votre réservation</h2>
+            <p id="modal-ref" class="text-sm text-slate-600">Simulation locale (aucun envoi serveur en v1)</p>
+          </div>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Fermer la fenêtre" class="px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 font-semibold text-base cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <dl id="modal-summary-list" class="space-y-2 mb-5"></dl>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-3 border-t border-slate-200">
+        <button id="modal-copy-btn" type="button" class="px-4 py-2.5 rounded-lg text-base font-semibold bg-emerald-50 text-[#23533a] border border-emerald-900/20 hover:bg-emerald-100 transition-colors cursor-pointer">
+          Copier le résumé
+        </button>
+        <button id="modal-reset-btn" type="button" class="sm:ml-auto px-4 py-2.5 rounded-lg text-base font-semibold bg-[#23533a] text-white hover:bg-[#193d2b] transition-colors cursor-pointer">
+          Nouvelle réservation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-toast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg bg-slate-900 text-white text-sm sm:text-base font-medium shadow-lg transition-all duration-200 opacity-0 translate-y-2"></div>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Feuille de style complémentaire — Les Paniers Solidaires du Val */
+/* Feuille de style complémentaire & animations — Les Paniers Solidaires du Val */
 
 :root {
   --accent: #23533a;
@@ -25,10 +25,57 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-/* Accentuation cohérente des boutons radio et cases à cocher */
 input[type="radio"],
 input[type="checkbox"] {
   accent-color: var(--accent);
+}
+
+/* Animation d'apparition fluide au chargement */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Animation d'ouverture de la modale */
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-panel-animate {
+  animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Cartes radio interactives sur commande.html */
+.choice-card:has(input:checked) {
+  border-color: var(--accent);
+  background-color: #ecfdf5;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* Respect des préférences utilisateur pour les animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter,
+  .modal-panel-animate {
+    animation: none;
+  }
 }
 
 /* Tableau tarifaire empilé sur mobile (390 px) pour éviter tout défilement horizontal */
@@ -52,7 +99,7 @@ input[type="checkbox"] {
 
   .tarif-table tbody tr {
     border: 1px solid #d5ddd7;
-    border-radius: 0.5rem;
+    border-radius: 0.65rem;
     padding: 0.65rem 0.85rem;
     margin-bottom: 0.65rem;
     background-color: #f8faf8;
